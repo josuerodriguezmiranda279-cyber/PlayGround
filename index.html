@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101513" />
+  <title>WALLS — A Life Beyond the Walls</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101613'/%3E%3Cpath d='M14 48V16h8l10 20 10-20h8v32h-8V30L32 50 22 30v18z' fill='%23e9e6d8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Walls home"><span class="brand-mark">W</span><span>WALLS<span class="brand-sub">A LIFE BEYOND THE WALLS</span></span></a>
+      <div class="top-status"><span class="signal-dot"></span><span id="status-label">LIFE RECORD // NEW RECRUIT</span></div>
+      <button class="text-button" id="restart-button" type="button">↺ <span>NEW LIFE</span></button>
+    </header>
+
+    <main id="game" class="game-layout">
+      <aside class="profile-panel panel">
+        <div class="section-label">PERSONNEL FILE <span class="file-number" id="file-number">NO. —</span></div>
+        <div class="portrait" id="portrait"><span class="portrait-sigil">✳</span><span class="portrait-initial" id="portrait-initial">?</span><span class="portrait-caption">WALL ROSE / 845</span></div>
+        <div class="identity"><h1 id="character-name">New recruit</h1><p id="character-meta">Your story begins here.</p></div>
+        <div class="rank-line"><span class="rank-icon">✦</span><div><span class="micro-label">CURRENT PATH</span><strong id="character-role">Unassigned</strong></div><span class="rank-chevron">›</span></div>
+        <div class="stat-list" id="stat-list"></div>
+        <div class="motto"><span>FIELD NOTE</span><p id="field-note">“The world is cruel, but it is also very beautiful.”</p></div>
+        <div class="file-footer"><span id="alive-status"><i></i> AWAITING ENLISTMENT</span><span>WALL ROSE · 845</span></div>
+      </aside>
+
+      <section class="story-column">
+        <div class="story-topline"><div><span class="eyebrow" id="chapter-kicker">YOUR LIFE, YOUR CHOICE</span><h2 id="chapter-title">A world behind walls</h2></div><div class="age-chip"><span>AGE</span><strong id="age-value">—</strong></div></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div><span id="progress-label">PROLOGUE</span></div>
+        <article class="story-card panel" id="story-card">
+          <div class="story-art" id="story-art" aria-hidden="true"><div class="art-sun"></div><div class="art-wall art-wall-back"></div><div class="art-wall art-wall-front"></div><div class="art-roof roof-one"></div><div class="art-roof roof-two"></div><div class="art-figure"></div><div class="art-grain"></div><span class="art-caption" id="art-caption">DISTRICT SHIGANSHINA · WALL MARIA</span></div>
+          <div class="story-copy"><div class="event-meta"><span class="event-tag" id="event-tag">A NEW BEGINNING</span><span class="event-date" id="event-date">YEAR 845</span></div><h3 id="event-title">The world is bigger than these walls.</h3><p id="event-description">A life is made of the choices you make when no one is watching—and the ones you make when everyone is.</p><div class="cast-line" id="cast-line"></div></div>
+        </article>
+        <div class="choice-heading"><div><span class="eyebrow">WHAT WILL YOU DO?</span><span class="choice-hint">Every choice shapes the life you lead.</span></div><span class="choice-count" id="choice-count">CHOOSE ONE</span></div>
+        <div class="choices" id="choices"></div>
+        <div class="outcome panel hidden" id="outcome" aria-live="polite"><span class="outcome-mark">✦</span><div><span class="eyebrow">LIFE UPDATE</span><p id="outcome-text"></p></div><button id="continue-button" type="button">CONTINUE <span>→</span></button></div>
+      </section>
+
+      <aside class="chronicle-panel panel">
+        <div class="section-label">LIFE CHRONICLE <span class="chronicle-count" id="chronicle-count">00</span></div>
+        <div class="chronicle-intro"><span class="chronicle-emblem">⌁</span><div><strong>Your story</strong><span>THE RECORD SO FAR</span></div></div>
+        <ol class="timeline" id="timeline"><li class="timeline-empty">Your choices will leave a mark here.</li></ol>
+        <div class="legacy-card"><div class="legacy-symbol">⚔</div><span>YOUR LEGACY</span><strong id="legacy-title">Still unwritten</strong><p id="legacy-copy">The first page is waiting.</p></div>
+        <div class="save-note"><span class="save-icon">◉</span><span>PROGRESS SAVES<br><b>ON THIS DEVICE</b></span></div>
+      </aside>
+    </main>
+
+    <section class="welcome-overlay" id="welcome-overlay" aria-labelledby="welcome-title">
+      <div class="welcome-card">
+        <div class="welcome-art"><div class="welcome-sun"></div><div class="welcome-wall"></div><div class="welcome-person"></div><span>WALL MARIA · YEAR 845</span></div>
+        <div class="welcome-content">
+          <div class="welcome-kicker"><span></span> A LIFE SIMULATOR IN THE WORLD OF ATTACK ON TITAN</div>
+          <h1 id="welcome-title">The walls<br>won't hold <em>forever.</em></h1>
+          <p>Write your own life in a world on the edge. Grow up, choose your path, and stand alongside the people who changed history.</p>
+          <button class="primary-button" id="begin-button" type="button">BEGIN YOUR STORY <span>↗</span></button>
+          <div class="welcome-foot"><span>YOUR CHOICES. YOUR SURVIVAL. YOUR LEGACY.</span><span>01 — 08</span></div>
+        </div>
+      </div>
+      <div class="welcome-disclaimer">AN UNOFFICIAL FAN-MADE STORY EXPERIENCE</div>
+    </section>
+
+    <section class="create-overlay hidden" id="create-overlay" aria-labelledby="create-title">
+      <div class="create-card panel">
+        <button class="close-create" id="close-create" type="button" aria-label="Back">←</button>
+        <div class="create-kicker">PERSONNEL REGISTRATION · WALL ROSE</div>
+        <h2 id="create-title">Who will you become?</h2>
+        <p class="create-intro">Every life starts somewhere. Your beginning is yours to choose.</p>
+        <form id="create-form">
+          <label class="field-label" for="name-input">NAME</label>
+          <input id="name-input" name="name" maxlength="20" placeholder="e.g. Armin Vale" autocomplete="off" required />
+          <div class="field-label">WHERE DID YOU GROW UP?</div>
+          <div class="origin-options" role="group" aria-label="Choose an origin">
+            <label class="origin-option selected"><input type="radio" name="origin" value="Shiganshina" checked><span class="origin-icon">⌂</span><strong>Shiganshina</strong><small>Bold · close to the edge</small></label>
+            <label class="origin-option"><input type="radio" name="origin" value="Trost"><span class="origin-icon">⌖</span><strong>Trost</strong><small>Steady · city-born</small></label>
+            <label class="origin-option"><input type="radio" name="origin" value="Underground"><span class="origin-icon">◒</span><strong>Underground</strong><small>Scrappy · streetwise</small></label>
+          </div>
+          <div class="field-label">CHOOSE YOUR FIRST INSTINCT</div>
+          <div class="trait-options" role="group" aria-label="Choose your first instinct">
+            <label class="trait-option selected"><input type="radio" name="trait" value="Brave" checked><span>✦</span><b>Brave</b><small>+Resolve</small></label>
+            <label class="trait-option"><input type="radio" name="trait" value="Clever"><span>⌘</span><b>Clever</b><small>+Wits</small></label>
+            <label class="trait-option"><input type="radio" name="trait" value="Kind"><span>♡</span><b>Kind</b><small>+Bonds</small></label>
+          </div>
+          <button class="primary-button create-submit" type="submit">WRITE MY FIRST PAGE <span>→</span></button>
+        </form>
+      </div>
+    </section>
+    <footer class="site-footer"><span>WALLS <i>·</i> A LIFE BEYOND THE WALLS</span><span>A FAN-MADE, CHOICE-DRIVEN STORY EXPERIENCE</span><span>YEAR 845–854 <i>·</i> SCOUTS REGIMENT</span></footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
